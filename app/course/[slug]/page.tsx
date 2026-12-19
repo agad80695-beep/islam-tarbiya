@@ -18,6 +18,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: `${c.title} · ${c.grade}`,
     description: `كورس ${c.title} مع ${site.teacher.name} لطلاب ${c.grade}: ${toArabic(c.lessons)} حصة، ${toArabic(c.hours)} ساعات، ملازم، وامتحانات إلكترونية بتتصحح فورًا.`,
     path: `/course/${c.slug}`,
+    noIndex: true,
   });
 }
 
@@ -84,7 +85,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             </div>
             {c.isPlaceholder && <span className="tag">سعر تجريبي</span>}
           </div>
-          <Link className="btn btn-p" href={`/checkout?course=${c.slug}`}>اشترك في الكورس <Arrow size={17} /></Link>
+          <span className="btn btn-p">اشترك في الكورس <Arrow size={17} /></span>
           <div className="fine"><span>دفع مرة واحدة</span><span>·</span><span>وصول دائم</span><span>·</span><span>ملازم PDF</span></div>
         </div>
 
@@ -107,14 +108,14 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
         <div className="exam rv">
           <span className="ei"><Doc size={19} /></span>
           <div><b>امتحان الباب الأول</b><span>تصحيح فوري</span></div>
-          <Link className="go" href="#">ابدأ</Link>
+          <span className="go">ابدأ</span>
         </div>
       </div>
 
       <div className="sticky">
         <div className="sticky-in">
           <div className="pr"><b>{toArabic(c.price)} ج.م</b>{c.oldPrice ? <span>بدل {toArabic(c.oldPrice)}</span> : null}</div>
-          <Link className="btn btn-p" href={`/checkout?course=${c.slug}`}>اشترك الآن</Link>
+          <span className="btn btn-p">اشترك الآن</span>
         </div>
       </div>
     </div>

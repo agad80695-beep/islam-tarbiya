@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
-import { courses } from "@/data/courses";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -11,12 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: p === "/" ? 1 : 0.7,
-    })),
-    ...courses.map((c) => ({
-      url: `${SITE_URL}/course/${c.slug}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
     })),
   ];
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://islam-tarbiya.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://islam-tarbiya-app.vercel.app";
 export const BRAND = "الفيلسوف إسلام تربية";
 export const SHORT = "إسلام تربية";
 
